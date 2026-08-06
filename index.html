@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>ReviseVault — Study Once. Remember Forever.</title>
+<meta name="theme-color" content="#05070D" />
+<link rel="manifest" href="manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" aria-label="Main navigation">
+    <div class="brand">Revise<b>Vault</b></div>
+    <ul class="nav-list" id="navList" role="list">
+      <li data-view="dashboard" class="nav-item active" role="button" tabindex="0" aria-label="Dashboard" aria-current="page"><span class="nav-ic" aria-hidden="true">⌂</span>Dashboard</li>
+      <li data-view="subjects" class="nav-item" role="button" tabindex="0" aria-label="Subjects"><span class="nav-ic" aria-hidden="true">▤</span>Subjects</li>
+      <li data-view="revisions" class="nav-item" role="button" tabindex="0" aria-label="Revisions"><span class="nav-ic" aria-hidden="true">🔄</span>Revisions</li>
+      <li data-view="exams" class="nav-item" role="button" tabindex="0" aria-label="Exams"><span class="nav-ic" aria-hidden="true">📝</span>Exams</li>
+      <li data-view="calendar" class="nav-item" role="button" tabindex="0" aria-label="Calendar"><span class="nav-ic" aria-hidden="true">📅</span>Calendar</li>
+      <li data-view="analytics" class="nav-item" role="button" tabindex="0" aria-label="Analytics"><span class="nav-ic" aria-hidden="true">📊</span>Analytics</li>
+      <li data-view="profile" class="nav-item" role="button" tabindex="0" aria-label="Profile"><span class="nav-ic" aria-hidden="true">👤</span>Profile</li>
+      <li data-view="settings" class="nav-item" role="button" tabindex="0" aria-label="Settings"><span class="nav-ic" aria-hidden="true">⚙</span>Settings</li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="level-chip">
+        <span id="sbLevelNum">Lv 1</span>
+        <div class="level-track"><div class="level-fill" id="sbLevelFill"></div></div>
+      </div>
+    </div>
+  </nav>
+  <div id="drawerScrim" class="drawer-scrim"></div>
+
+  <!-- Main -->
+  <main class="main" id="mainContent">
+    <header class="topbar">
+      <button id="hamburgerBtn" class="icon-btn only-mobile" aria-label="Open menu">☰</button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark or light theme">☾</button>
+      </div>
+    </header>
+
+    <!-- ================== DASHBOARD ================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="greet-row">
+        <div><h1 id="greetText">Good evening!</h1><p class="muted">Let's make today count.</p></div>
+        <div class="date-pill" id="dateToday">—</div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card glow-card">
+          <div class="card-head"><span class="card-eyebrow">Today's Study</span></div>
+          <div class="progress-row">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="goalRing"/></svg>
+              <div class="ring-center"><div id="goalPercent">0%</div><div class="ring-label">of goal</div></div>
+            </div>
+            <div class="progress-stats">
+              <div class="pstat"><span id="todayTime">0m</span><small>Today</small></div>
+              <div class="pstat"><span id="sessionsToday">0</span><small>Sessions</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card glow-card">
+          <div class="card-head"><span class="card-eyebrow">Streak & XP</span></div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-ic">🔥</div><div><b id="curStreak">0</b><small>Days</small></div></div>
+            <div class="mini-stat"><div class="mini-ic">✦</div><div><b id="totalXp">0</b><small>Total</small></div></div>
+          </div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-label"><span id="levelName">Lv 1</span><span id="xpToNext">0/200</span></div>
+            <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+          </div>
+        </div>
+
+        <div class="card glow-card">
+          <div class="card-head"><span class="card-eyebrow">Overview</span></div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-ic">📚</div><div><b id="totalSubjects">0</b><small>Subjects</small></div></div>
+            <div class="mini-stat"><div class="mini-ic">📖</div><div><b id="totalChapters">0</b><small>Chapters</small></div></div>
+            <div class="mini-stat"><div class="mini-ic">🔄</div><div><b id="dueRevisions">0</b><small>Due</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="qa-btn primary" id="startSessionBtn"><span>▶</span>Start Session</button>
+        <button class="qa-btn" id="addSubjectQuickBtn"><span>+</span>Add Subject</button>
+        <button class="qa-btn" id="viewRevisionsBtn"><span>🔄</span>Revisions Due</button>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Due for Revision (21-Day Cycle)</span></div>
+        <div id="dueRevisionsList" class="list-empty">All caught up!</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Recent Sessions</span></div>
+        <div id="recentSessionsList" class="list-empty">No sessions yet.</div>
+      </div>
+    </section>
+
+    <!-- ================== SUBJECTS ================== -->
+    <section id="view-subjects" class="view">
+      <div class="view-header"><h1>Subjects & Chapters</h1><button class="qa-btn primary sm" id="addSubjectBtn"><span>+</span>Add Subject</button></div>
+      <div class="subjects-layout">
+        <div id="subjectRail" class="subject-rail"></div>
+        <div id="chapterPane" class="chapter-pane"><div class="empty-state"><div class="empty-emoji">📚</div><p>Select a subject to view chapters.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================== REVISIONS ================== -->
+    <section id="view-revisions" class="view">
+      <div class="view-header"><h1>Revisions Due</h1></div>
+      <div id="revisionsList" class="list-empty">No chapters due for revision.</div>
+    </section>
+
+    <!-- ================== EXAMS ================== -->
+    <section id="view-exams" class="view">
+      <div class="view-header"><h1>Exams</h1><button class="qa-btn primary sm" id="addExamBtn"><span>+</span>Add Exam</button></div>
+      <div id="examsList" class="list-empty">No exams yet.</div>
+    </section>
+
+    <!-- ================== CALENDAR ================== -->
+    <section id="view-calendar" class="view">
+      <div class="view-header"><h1>Calendar</h1></div>
+      <div class="calendar-wrap">
+        <div class="calendar-header">
+          <button id="prevMonth" class="cal-nav">◀</button>
+          <h2 id="calTitle">August 2026</h2>
+          <button id="nextMonth" class="cal-nav">▶</button>
+        </div>
+        <div class="weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </div>
+      <div id="calendarHistory" class="card" style="margin-top:20px;"><div class="card-head"><span class="card-eyebrow">Activity</span></div><div id="historyList"></div></div>
+    </section>
+
+    <!-- ================== ANALYTICS ================== -->
+    <section id="view-analytics" class="view">
+      <div class="view-header"><h1>Analytics</h1></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><span class="card-eyebrow">Study Time</span></div>
+          <div style="display:flex; gap:20px; padding:10px 0;">
+            <div><b id="weekHours">0h</b><small>This Week</small></div>
+            <div><b id="monthHours">0h</b><small>This Month</small></div>
+            <div><b id="totalHours">0h</b><small>Total</small></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-eyebrow">Topics</span></div>
+          <div id="subjectStats"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Mastery by Chapter</span></div>
+        <div id="masteryList"></div>
+      </div>
+    </section>
+
+    <!-- ================== PROFILE ================== -->
+    <section id="view-profile" class="view">
+      <div class="view-header"><h1>Profile</h1></div>
+
+      <div class="card glow-card profile-hero">
+        <div class="profile-avatar" id="profileAvatar">S</div>
+        <div class="profile-info">
+          <h2 id="profileName">Student</h2>
+          <p class="muted" id="profileJoinDate">Joined recently</p>
+        </div>
+        <div class="profile-level">
+          <div id="profileLevelName">Beginner · Lv 1</div>
+          <div class="xp-track"><div class="xp-fill" id="profileXpFill"></div></div>
+          <small id="profileXpText" class="muted">0 / 200 XP</small>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card"><div class="profile-stat"><b id="profTotalHours">0h</b><small>Total Study Time</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profTotalSessions">0</b><small>Total Sessions</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profTotalRevisions">0</b><small>Revisions Done</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profCurStreak">0</b><small>Current Streak</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profLongStreak">0</b><small>Longest Streak</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profStudyDays">0</b><small>Total Study Days</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profSubjects">0</b><small>Subjects</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profChapters">0</b><small>Chapters</small></div></div>
+        <div class="card"><div class="profile-stat"><b id="profAvgQuiz">0%</b><small>Avg Quiz Score</small></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Badges Earned</span><span class="muted" id="badgeCount">0 / 0</span></div>
+        <div id="badgeGrid" class="badge-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Achievements</span></div>
+        <div id="achievementList"></div>
+      </div>
+    </section>
+
+    <!-- ================== SETTINGS ================== -->
+    <section id="view-settings" class="view">
+      <div class="view-header"><h1>Settings</h1></div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Profile</span></div>
+        <label class="field-label" for="settingName">Your name</label>
+        <input id="settingName" class="input" type="text" placeholder="Your name" />
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Study Goal</span></div>
+        <div class="goal-chip-row" id="goalChipRow">
+          <button class="chip" data-mins="30">30m</button>
+          <button class="chip" data-mins="60">1h</button>
+          <button class="chip" data-mins="120">2h</button>
+          <button class="chip" data-mins="180">3h</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Appearance</span></div>
+        <div class="goal-chip-row" id="themeChipRow">
+          <button class="chip" data-theme="dark">Dark</button>
+          <button class="chip" data-theme="light">Light</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Timer</span></div>
+        <div class="settings-row">
+          <span>Timer sound</span>
+          <label class="switch"><input type="checkbox" id="timerSoundToggle" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="settings-row">
+          <span>Keep screen awake during session</span>
+          <label class="switch"><input type="checkbox" id="wakeLockToggle"><span class="switch-track"></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Notifications</span></div>
+        <div class="settings-row">
+          <span>Enable notifications</span>
+          <label class="switch"><input type="checkbox" id="notifToggle"><span class="switch-track"></span></label>
+        </div>
+        <div class="settings-row">
+          <span>Revision reminders (21-day cycle)</span>
+          <label class="switch"><input type="checkbox" id="notifRevisionToggle" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="settings-row">
+          <span>Daily goal reminder</span>
+          <label class="switch"><input type="checkbox" id="notifGoalToggle" checked><span class="switch-track"></span></label>
+        </div>
+        <div class="settings-row">
+          <span>Upcoming exam reminder</span>
+          <label class="switch"><input type="checkbox" id="notifExamToggle" checked><span class="switch-track"></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">Data</span></div>
+        <div class="settings-actions">
+          <button class="qa-btn sm" id="exportDataBtn">Export Data (JSON)</button>
+          <button class="qa-btn sm" id="importDataBtn">Import Backup</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+          <button class="qa-btn sm danger" id="resetDataBtn">Reset All Data</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-eyebrow">About</span></div>
+        <div class="about-row"><span>App Version</span><span class="muted">1.0.0 (Phase 3)</span></div>
+        <div class="about-row"><span>Study Once. Remember Forever.</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button data-view="dashboard" class="bn-item active"><span>⌂</span>Home</button>
+    <button data-view="subjects" class="bn-item"><span>▤</span>Subjects</button>
+    <button id="bottomStartBtn" class="bn-item bn-cta"><span>▶</span></button>
+    <button data-view="profile" class="bn-item"><span>👤</span>Profile</button>
+    <button data-view="settings" class="bn-item"><span>⚙</span>Settings</button>
+  </nav>
+</div>
+
+<canvas id="confettiCanvas" style="position:fixed; inset:0; pointer-events:none; z-index:200; display:none;"></canvas>
+
+<!-- ================== MODALS ================== -->
+
+<!-- Start Session Modal -->
+<div id="startModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="startModalTitle">Start Study Session</h2><button class="modal-close" data-close="startModal">✕</button></div>
+    <label class="field-label" for="sessSubjectSelect">Subject</label>
+        <select id="sessSubjectSelect" class="input"></select>
+    <label class="field-label" for="sessChapterSelect">Chapter</label>
+        <select id="sessChapterSelect" class="input"><option value="">— No specific chapter —</option></select>
+    <label class="field-label" for="sessGoal">Goal (optional)</label>
+        <input id="sessGoal" class="input" type="text" placeholder="e.g., Practice 10 problems" />
+    <button class="qa-btn primary full" id="confirmStartBtn">Begin Session</button>
+  </div>
+</div>
+
+<!-- Timer Modal -->
+<div id="timerModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="timerModalTitle">
+  <div class="modal timer-modal">
+    <h2 id="timerModalTitle" class="sr-only">Study Timer</h2>
+    <div class="timer-subject" id="timerSubjectLabel">Study Session</div>
+    <div class="timer-display" id="timerDisplay">00:00:00</div>
+    <div class="timer-controls">
+      <button class="tbtn" id="pauseResumeBtn">Pause</button>
+      <button class="tbtn primary" id="finishSessionBtn">Finish</button>
+    </div>
+    <button class="link-sm cancel-link" id="cancelSessionBtn">Cancel</button>
+  </div>
+</div>
+
+<!-- Session Summary Modal -->
+<div id="summaryModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="summaryModalTitle">Session Complete 🎉</h2></div>
+    <div class="summary-grid">
+      <div><b id="sumTime">0m</b><small>Duration</small></div>
+      <div><b id="sumXp">+0</b><small>XP</small></div>
+    </div>
+    <label class="field-label">Focus rating</label>
+    <div class="star-row" id="focusStars">
+      <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+    </div>
+    <button class="qa-btn primary full" id="saveSessionBtn">Save Session</button>
+  </div>
+</div>
+
+<!-- Add Subject Modal -->
+<div id="subjectModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="subjectModalTitle">New Subject</h2><button class="modal-close" data-close="subjectModal">✕</button></div>
+    <label class="field-label" for="newSubjectName">Name</label>
+        <input id="newSubjectName" class="input" type="text" placeholder="e.g., Physics" />
+    <label class="field-label">Icon</label>
+    <div class="icon-picker" id="iconPicker"></div>
+    <label class="field-label">Color</label>
+    <div class="color-picker" id="colorPicker"></div>
+    <button class="qa-btn primary full" id="saveSubjectBtn">Add Subject</button>
+  </div>
+</div>
+
+<!-- Add Chapter Modal -->
+<div id="chapterModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="chapterModalTitle">New Chapter</h2><button class="modal-close" data-close="chapterModal">✕</button></div>
+    <label class="field-label" for="newChapterName">Name</label>
+        <input id="newChapterName" class="input" type="text" placeholder="e.g., Laws of Motion" />
+    <label class="field-label">Difficulty</label>
+    <div class="goal-chip-row" id="difficultyRow">
+      <button class="chip" data-diff="Easy">Easy</button>
+      <button class="chip" data-diff="Medium">Medium</button>
+      <button class="chip" data-diff="Hard">Hard</button>
+    </div>
+    <button class="qa-btn primary full" id="saveChapterBtn">Add Chapter</button>
+  </div>
+</div>
+
+<!-- Revision Test Modal -->
+<div id="quizModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="quizModalTitle"><span id="quizTitle">Revision Test</span></h2><button class="modal-close" data-close="quizModal">✕</button></div>
+    <div class="quiz-progress"><span id="quizProgress">1 / 10</span><div class="progress-bar" id="quizBar"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<!-- Add Exam Modal -->
+<div id="examModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="examModalTitle">New Exam</h2><button class="modal-close" data-close="examModal">✕</button></div>
+    <label class="field-label" for="newExamName">Name</label>
+        <input id="newExamName" class="input" type="text" placeholder="e.g., Physics Midterm" />
+    <label class="field-label" for="newExamDate">Date</label>
+        <input id="newExamDate" class="input" type="date" />
+    <label class="field-label" for="newExamTime">Time (optional)</label>
+        <input id="newExamTime" class="input" type="time" />
+    <button class="qa-btn primary full" id="saveExamBtn">Add Exam</button>
+  </div>
+</div>
+
+<!-- Badge Unlock Modal -->
+<div id="badgeUnlockModal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="badgeUnlockModalTitle">
+  <div class="modal badge-unlock-modal">
+    <div class="badge-unlock-icon" id="badgeUnlockIcon">🏆</div>
+    <h2 id="badgeUnlockModalTitle">Badge Unlocked!</h2>
+    <p id="badgeUnlockName" class="muted">First Session</p>
+    <p id="badgeUnlockDesc" class="muted" style="font-size:12.5px;"></p>
+    <button class="qa-btn primary full" data-close="badgeUnlockModal">Nice!</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<svg style="display:none;">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B9CFF"/><stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
